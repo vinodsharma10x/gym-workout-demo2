@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dumbbell, History, LineChart, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const nav = [
   { href: "/", label: "Today", icon: Plus },
@@ -48,6 +49,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
+        <div className="mt-auto flex items-center justify-between px-2 pt-4">
+          <span className="text-xs text-muted-foreground">Theme</span>
+          <ThemeToggle />
+        </div>
       </aside>
 
       {/* Main area */}
@@ -58,6 +63,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Dumbbell className="h-4 w-4" />
           </div>
           <div className="text-sm font-semibold">Iron Log</div>
+          <div className="ml-auto">
+            <ThemeToggle />
+          </div>
         </header>
 
         <div className="mx-auto w-full max-w-3xl px-4 py-6 md:px-8 md:py-10">
